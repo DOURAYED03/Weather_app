@@ -1,59 +1,67 @@
-# Weather
+# Weather App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+An Angular application for exploring weather information. The repository also includes Leaflet and Chart.js dependencies, which can support map-based and chart-based weather experiences.
 
-## Development server
+> Confirm the current screens and API integration in the running application before relying on specific feature claims.
 
-To start a local development server, run:
+## Tech stack
 
-```bash
-ng serve
-```
+- Angular 21
+- TypeScript
+- RxJS
+- Leaflet
+- Chart.js and ng2-charts
+- Vitest
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Requirements
 
-## Code scaffolding
+- Node.js compatible with the installed Angular 21 toolchain
+- npm
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Getting started
 
 ```bash
-ng generate --help
+git clone https://github.com/DOURAYED03/Weather_app.git
+cd Weather_app
+npm ci
+npm start
 ```
 
-## Building
+Open `http://localhost:4200/` in your browser.
 
-To build the project run:
+## Available scripts
 
-```bash
-ng build
+| Command | Purpose |
+|---|---|
+| `npm start` | Start the Angular development server |
+| `npm run build` | Build the application |
+| `npm test` | Run unit tests |
+| `npm run watch` | Build continuously in development mode |
+
+## Project structure
+
+```text
+.
+├── public/          # Static assets
+├── src/             # Angular application source
+├── angular.json
+├── package.json
+├── package-lock.json
+└── tsconfig*.json
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Configuration
 
-## Running unit tests
+If the application uses an external weather provider, keep API credentials outside source control. Document required variables in a sanitized `.env.example` or the appropriate Angular environment configuration. Never embed private server-side API secrets in a browser bundle.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Roadmap
 
-```bash
-ng test
-```
+- [ ] Document supported weather provider and API setup
+- [ ] Add screenshots of the main experience
+- [ ] Document map and chart interactions
+- [ ] Add error, loading, and empty-state coverage
+- [ ] Add CI for build and unit tests
 
-## Running end-to-end tests
+## Author
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Maintained by [DOURAYED03](https://github.com/DOURAYED03).

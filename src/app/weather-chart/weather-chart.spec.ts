@@ -1,23 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { WeatherChart } from './weather-chart';
+import { WeatherChartComponent } from './weather-chart';
 
-describe('WeatherChart', () => {
-  let component: WeatherChart;
-  let fixture: ComponentFixture<WeatherChart>;
+describe('WeatherChartComponent', () => {
+  let component: WeatherChartComponent;
+  let fixture: ComponentFixture<WeatherChartComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WeatherChart]
-    })
-    .compileComponents();
+      imports: [WeatherChartComponent]
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(WeatherChart);
+    fixture = TestBed.createComponent(WeatherChartComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('shows the empty state when no forecast data is supplied', () => {
+    expect(component.hasData).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('Awaiting weather data');
   });
 });

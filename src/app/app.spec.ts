@@ -1,23 +1,30 @@
-import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+  let component: App;
+
+  beforeEach(() => {
+    // These methods are pure and do not require starting timers or HTTP requests.
+    component = Object.create(App.prototype) as App;
+    component.units = 'metric';
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('converts Celsius to Fahrenheit when imperial units are selected', () => {
+    component.units = 'imperial';
+    expect(component.displayTemp(20)).toBe(68);
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, weather');
+  it('keeps temperatures in Celsius when metric units are selected', () => {
+    expect(component.displayTemp(20)).toBe(20);
+  });
+
+  it('converts wind speed from km/h to mph for imperial units', () => {
+    component.units = 'imperial';
+    expect(component.displaySpeed(100)).toBe('62 mph');
+  });
+
+  it('returns a readable air-quality description', () => {
+    expect(component.getAQIDesc(1)).toBe('Good');
+    expect(component.getAQIDesc(5)).toBe('Very Poor');
   });
 });

@@ -60,7 +60,7 @@ If the application uses an external weather provider, keep API credentials outsi
 - [ ] Add screenshots of the main experience
 - [ ] Document map and chart interactions
 - [ ] Add error, loading, and empty-state coverage
-- [ ] Add CI for build and unit tests
+- [x] Add GitHub Actions CI for unit tests and production builds
 
 ## Author
 
